@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contacto | Meeple Store</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="index.html" class="logo">
+                Meeple<span>Store</span>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tienda.html">Tienda</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="carrito.html">Carrito 🛒</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    
+    <main>
+
+        <section class="contacto-encabezado">
+            <h1>Contactanos</h1>
+
+            <p>
+                ¿Tenés alguna consulta sobre nuestros juegos?
+                Estamos para ayudarte.
+            </p>
+        </section>
+
+        <section class="seccion-contenido">
+
+            <div class="contacto-container">
+
+                <div class="contacto-formulario">
+
+                    <h2>Envianos un mensaje</h2>
+
+                    <form action="https://formspree.io/f/maeqodzy"
+                        method="POST">
+
+                        <label for="nombre">Nombre completo</label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Tu nombre"
+                            required
+                        >
+
+                        <label for="email">Correo electrónico</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="tuemail@ejemplo.com"
+                            required
+                        >
+
+                        <label for="mensaje">Mensaje</label>
+                        <textarea
+                            id="mensaje"
+                            name="message"
+                            rows="6"
+                            placeholder="Escribí tu consulta..."
+                            required
+                        ></textarea>
+
+                        <button type="submit" class="btn-enviar">
+                            Enviar mensaje
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="contacto-info">
+
+                    <h2>Información de contacto</h2>
+
+                    <h3>Correo electrónico</h3>
+                    <p>contacto@meeplestore.com</p>
+
+                    <h3>Ubicación</h3>
+
+                    <div class="mapa">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d13089.147060639869!2d-57.9503485!3d-34.8992524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2sar!4v1791489233836!5m2!1ses-419!2sar" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+
+                    <p>La Plata, Buenos Aires, Argentina</p>
+
+                    <h3>Horario de atención</h3>
+                    <p>Lunes a viernes de 9:00 a 18:00</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="seccion-contenido equipo">
+
+            <h2>Nuestro equipo</h2>
+
+            <p>
+                Somos un equipo apasionado por los juegos de mesa.
+                Nuestro objetivo es acercar experiencias divertidas
+                para compartir con amigos y familiares.
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <div class="footer-contenido">
+
+            <div class="footer-info">
+                <h3>Meeple Store</h3>
+                <p>
+                    Tu tienda de juegos de mesa para
+                    compartir grandes momentos.
+                </p>
+            </div>
+
+            <div class="footer-enlaces">
+                <h3>Enlaces útiles</h3>
+
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tienda.html">Tienda</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="carrito.html">Carrito</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <p class="footer-copy">
+            &copy; 2026 Meeple Store.
+            Proyecto de Pre Entrega - Talento Tech.
+        </p>
+
+    </footer>
+
+</body>
+</html>
