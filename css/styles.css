@@ -213,6 +213,11 @@ a {
     padding: 12px;
     text-align: center;
     border-radius: 6px;
+    border: none;
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
 }
 
 .btn-producto:hover {
@@ -562,8 +567,9 @@ a {
 .carrito-container {
     display: flex;
     align-items: flex-start;
-    gap: 40px;
+    gap: 30px;
     max-width: 1200px;
+    width: 100%;
     margin: 0 auto;
 }
 
@@ -574,7 +580,7 @@ a {
 
 .carrito-resumen {
     flex: 1;
-    min-width: 0;
+    min-width: 300px;
     background-color: white;
     padding: 30px;
     border-radius: 12px;
@@ -584,21 +590,25 @@ a {
 .carrito-item {
     display: flex;
     align-items: center;
-    gap: 25px;
-
+    gap: 20px;
     background-color: white;
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 12px;
-
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .carrito-item img {
-    width: 140px;
-    height: 140px;
-    object-fit: cover;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    flex-shrink: 0;
     border-radius: 8px;
+}
+
+.carrito-item-info {
+    flex: 1;
+    min-width: 0;
 }
 
 .carrito-item-info h3 {
@@ -665,6 +675,101 @@ a {
     margin-top: 25px;
 }
 
+.carrito-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.carrito-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.carrito-cantidad button {
+    background-color: #172b3a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.carrito-cantidad button:hover {
+    background-color: #d98b25;
+}
+
+.carrito-cantidad span {
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.btn-eliminar {
+    background: none;
+    border: none;
+    color: #b83232;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-eliminar:hover {
+    text-decoration: underline;
+}
+
+.carrito-vacio {
+    background-color: white;
+    padding: 45px 25px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.carrito-vacio h3 {
+    color: #172b3a;
+    margin-bottom: 15px;
+}
+
+.carrito-vacio p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.btn-finalizar {
+    display: block;
+    width: 100%;
+    background-color: #172b3a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 25px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-finalizar:hover {
+    background-color: #d98b25;
+}
+
+.btn-finalizar:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+.mensaje-error {
+    color: #b83232;
+    font-size: 13px;
+    font-weight: 500;
+    display: block;
+}
 
 @media (max-width: 768px) {
 
@@ -705,7 +810,7 @@ a {
         padding: 50px 20px;
     }
 
-      .contacto-container {
+    .contacto-container {
         flex-direction: column;
         gap: 25px;
     }
@@ -727,15 +832,6 @@ a {
         height: 280px;
     }
 
-    .carrito-container {
-        flex-direction: column;
-        gap: 30px;
-    }
-
-    .carrito-productos,
-    .carrito-resumen {
-        width: 100%;
-    }
 
     .carrito-encabezado {
         padding: 45px 20px;
@@ -754,8 +850,18 @@ a {
         grid-template-columns: repeat(2, 1fr);
     }
 
-}
+    .carrito-container {
+        flex-direction: column;
+        gap: 30px;
+    }
 
+    .carrito-productos,
+    .carrito-resumen {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
 
 @media (max-width: 600px) {
 

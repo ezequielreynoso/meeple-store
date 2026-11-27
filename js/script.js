@@ -1,4 +1,9 @@
 
+const URL_API = "https://6b0885df58419b87a439a99e.mockapi.io/productos";
+
+let catalogoActual = [];
+
+
 function mostrarProductos(lista, idContenedor) {
 
     const contenedor = document.getElementById(idContenedor);
@@ -29,9 +34,12 @@ function mostrarProductos(lista, idContenedor) {
                             $${Number(producto.precio).toLocaleString("es-AR")}
                         </p>
 
-                        <a href="carrito.html" class="btn-producto">
-                            Ver carrito
-                        </a>
+                        <button
+                            type="button"
+                            class="btn-producto"
+                            data-id="${producto.id}">
+                            Agregar al carrito
+                        </button>
 
                     </div>
 
@@ -43,8 +51,6 @@ function mostrarProductos(lista, idContenedor) {
     }
 }
 
-
-const URL_API = "https://6b0885df58419b87a439a99e.mockapi.io/productos";
 
 async function cargarProductos() {
 
@@ -62,6 +68,8 @@ async function cargarProductos() {
             throw new Error("La API no devolvió productos válidos");
         }
 
+        catalogoActual = productosAPI;
+
         mostrarProductos(
             productosAPI.slice(0, 3),
             "productos-destacados-lista"
@@ -76,6 +84,8 @@ async function cargarProductos() {
 
         console.error("No se pudieron cargar los productos:", error);
 
+        catalogoActual = productos;
+
         mostrarProductos(
             productos.slice(0, 3),
             "productos-destacados-lista"
@@ -89,5 +99,23 @@ async function cargarProductos() {
     }
 
 }
+
+document.addEventListener("click", function(evento) {
+
+    if (evento.target.classList.contains("btn-producto")) {
+
+        const idProducto = evento.target.dataset.id;
+
+        const productoSeleccionado = catalogoActual.find(
+            producto => String(producto.id) === String(idProducto)
+        );
+
+        if (productoSeleccionado) {
+            agregarAlCarrito(productoSeleccionado);
+        }
+
+    }
+
+});
 
 cargarProductos();

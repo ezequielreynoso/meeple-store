@@ -7,6 +7,11 @@
 
     <title>Contacto | Meeple Store</title>
 
+    <meta
+    name="description"
+    content="Contactate con Meeple Store para realizar consultas sobre juegos de mesa, productos y novedades de nuestra tienda."
+    >
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -14,6 +19,8 @@
           rel="stylesheet">
 
     <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/contacto.js" defer></script>
 </head>
 
 <body>
@@ -25,12 +32,13 @@
                 Meeple<span>Store</span>
             </a>
 
-            <nav aria-label="Navegación principal">
+             <nav aria-label="Navegación principal">
                 <ul class="nav-list">
                     <li><a href="index.html">Inicio</a></li>
                     <li><a href="tienda.html">Tienda</a></li>
                     <li><a href="contacto.html">Contacto</a></li>
-                    <li><a href="carrito.html">Carrito 🛒</a></li>
+                    <li>< <a href="carrito.html">Carrito 🛒 <span id="contador-carrito">0</span>
+                    </a></li>
                 </ul>
             </nav>
 
@@ -57,35 +65,63 @@
 
                     <h2>Envianos un mensaje</h2>
 
-                    <form action="https://formspree.io/f/maeqodzy"
-                        method="POST">
+                    <form
+                        id="form-contacto"
+                        action="https://formspree.io/f/maeqodzy"
+                        method="POST"
+                        novalidate>
 
                         <label for="nombre">Nombre completo</label>
+
                         <input
                             type="text"
                             id="nombre"
                             name="nombre"
                             placeholder="Tu nombre"
+                            aria-describedby="error-nombre"
                             required
                         >
 
+                        <span
+                            class="mensaje-error"
+                            id="error-nombre"
+                            aria-live="polite">
+                        </span>
+
                         <label for="email">Correo electrónico</label>
+
                         <input
                             type="email"
                             id="email"
                             name="email"
                             placeholder="tuemail@ejemplo.com"
+                            aria-describedby="error-email"
                             required
                         >
 
+                        <span
+                            class="mensaje-error"
+                            id="error-email"
+                            aria-live="polite">
+                        </span>
+
                         <label for="mensaje">Mensaje</label>
+
                         <textarea
                             id="mensaje"
                             name="message"
                             rows="6"
                             placeholder="Escribí tu consulta..."
+                            aria-describedby="error-mensaje"
                             required
                         ></textarea>
+
+                        <span
+                            class="mensaje-error"
+                            id="error-mensaje"
+                            aria-live="polite">
+                        </span>
+
 
                         <button type="submit" class="btn-enviar">
                             Enviar mensaje

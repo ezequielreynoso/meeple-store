@@ -8,6 +8,11 @@
 
     <title>Tienda | Meeple Store</title>
 
+    <meta
+    name="description"
+    content="Explorá el catálogo de Meeple Store. Encontrá juegos de mesa como Catan, Terraforming Mars, Dixit y muchos más."
+    >
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -17,6 +22,7 @@
     <link rel="stylesheet" href="css/styles.css">
 
     <script src="js/productos.js" defer></script>
+    <script src="js/carrito.js" defer></script>
     <script src="js/script.js" defer></script>
 </head>
 
@@ -29,12 +35,13 @@
                 Meeple<span>Store</span>
             </a>
 
-            <nav aria-label="Navegación principal">
+             <nav aria-label="Navegación principal">
                 <ul class="nav-list">
                     <li><a href="index.html">Inicio</a></li>
                     <li><a href="tienda.html">Tienda</a></li>
                     <li><a href="contacto.html">Contacto</a></li>
-                    <li><a href="carrito.html">Carrito 🛒</a></li>
+                    <li>< <a href="carrito.html">Carrito 🛒 <span id="contador-carrito">0</span>
+                    </a></li>
                 </ul>
             </nav>
 
